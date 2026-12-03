@@ -1,0 +1,54 @@
+{
+  "name": "gojiberry",
+  "version": "1.0.0",
+  "description": "Gojiberry CLI for AI agents and terminals: find B2B leads that show buying signals (job changes, hiring, funding, competitor engagement, website visitors), enrich emails, and run LinkedIn and email outreach through the Gojiberry MCP server.",
+  "type": "module",
+  "bin": {
+    "gojiberry": "skills/gojiberry/scripts/gojiberry.mjs"
+  },
+  "files": [
+    "skills/gojiberry/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "gojiberry",
+    "lead-generation",
+    "b2b-leads",
+    "intent-signals",
+    "buying-signals",
+    "linkedin",
+    "linkedin-automation",
+    "sales-prospecting",
+    "prospecting",
+    "outbound",
+    "cold-outreach",
+    "email-finder",
+    "sales",
+    "crm",
+    "mcp",
+    "mcp-client",
+    "ai-agents",
+    "agent-skills",
+    "cli"
+  ],
+  "homepage": "https://gojiberry.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/romangojiberryAI/gojiberry-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/romangojiberryAI/gojiberry-mcp/issues"
+  },
+  "author": "Gojiberry AI <hello@gojiberry.ai> (https://gojiberry.ai)",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
+}

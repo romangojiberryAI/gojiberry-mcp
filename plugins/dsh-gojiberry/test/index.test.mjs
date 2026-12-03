@@ -21,9 +21,14 @@ test('resolveConnection reads the key from the configured env var', () => {
     { GOJIBERRY_API_KEY: 'abc123' },
   )
   assert.equal(conn.url, 'https://mcp.gojiberry.ai/mcp')
-  assert.deepEqual(conn.headers, { Authorization: 'Bearer abc123' })
+  assert.deepEqual(conn.headers, { 'User-Agent': plugin.USER_AGENT, Authorization: 'Bearer abc123' })
   assert.equal(conn.configured, true)
   assert.equal(conn.source, 'env.GOJIBERRY_API_KEY')
+})
+
+test('the User-Agent names the plugin and its version', () => {
+  const pkg = JSON.parse(readFileSync(join(here, '..', 'package.json'), 'utf8'))
+  assert.equal(plugin.USER_AGENT, `dsh-gojiberry/${pkg.version}`)
 })
 
 test('resolveConnection prefers an inline key and keeps an explicit /mcp path', () => {
@@ -32,14 +37,14 @@ test('resolveConnection prefers an inline key and keeps an explicit /mcp path', 
     { GOJIBERRY_API_KEY: 'ignored' },
   )
   assert.equal(conn.url, 'https://mcp.gojiberry.ai/mcp')
-  assert.deepEqual(conn.headers, { Authorization: 'Bearer inline' })
+  assert.deepEqual(conn.headers, { 'User-Agent': plugin.USER_AGENT, Authorization: 'Bearer inline' })
   assert.equal(conn.source, 'config.apiKey')
 })
 
-test('resolveConnection reports an unconfigured key without headers', () => {
+test('resolveConnection reports an unconfigured key without Authorization', () => {
   const conn = plugin.resolveConnection({ apiKeyEnv: 'GOJIBERRY_API_KEY' }, {})
   assert.equal(conn.configured, false)
-  assert.deepEqual(conn.headers, {})
+  assert.deepEqual(conn.headers, { 'User-Agent': plugin.USER_AGENT })
 })
 
 test('apply provides ctx.gojiberry and registers the skill', () => {
@@ -60,8 +65,11 @@ test('apply provides ctx.gojiberry and registers the skill', () => {
   assert.equal(registered.length, 1)
   assert.equal(registered[0].name, SKILL_NAME)
   assert.equal(registered[0].content, SKILL_CONTENT)
-  assert.match(registered[0].content, /mcp__gojiberry__list_contacts/)
-  assert.match(registered[0].content, /send_unibox_linkedin_message/)
+  assert.match(registered[0].content, /`mcp__gojiberry__\*`/)
+  for (const tool of ['search_leads', 'reveal_leads', 'create_source', 'create_campaign', 'send_unibox_message']) {
+    assert.match(registered[0].content, new RegExp(`\`${tool}\``))
+  }
+  assert.doesNotMatch(registered[0].content, /send_unibox_linkedin_message|list_agents|create_agent/)
 })
 
 test('apply skips the skill when disabled', () => {

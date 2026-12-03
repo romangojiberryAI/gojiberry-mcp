@@ -1,12 +1,12 @@
 {
   "name": "gojiberry",
-  "version": "1.0.0",
-  "description": "Search contacts, lists, campaigns, lead-finding agents, and the Unibox in your Gojiberry workspace.",
+  "version": "1.1.0",
+  "description": "Find B2B leads that show buying signals (job changes, hiring, funding, competitor engagement, website visitors), enrich emails, and run LinkedIn and email outreach with Gojiberry.",
   "contextFileName": "GEMINI.md",
   "settings": [
     {
       "name": "API Key",
-      "description": "Gojiberry API key from app.gojiberry.ai → Settings → API.",
+      "description": "Gojiberry API key: app.gojiberry.ai → Settings → API → Create API Key.",
       "envVar": "GOJIBERRY_API_KEY",
       "sensitive": true
     }

@@ -1,7 +1,7 @@
 {
   "name": "dsh-gojiberry",
   "version": "0.1.0",
-  "description": "DeepSeek Harness plugin that connects the agent to Gojiberry over MCP: search contacts, manage lists and campaigns, inspect lead-finding agents, and read the Unibox.",
+  "description": "DeepSeek Harness plugin for Gojiberry: find B2B leads that show buying signals (job changes, hiring, funding, competitor engagement, website visitors), enrich emails, and run LinkedIn and email outreach from the agent, over MCP.",
   "type": "module",
   "main": "./lib/index.js",
   "exports": {
@@ -39,8 +39,15 @@
     "deepseek-harness",
     "gojiberry",
     "mcp",
-    "leads",
-    "outreach"
+    "lead-generation",
+    "b2b-leads",
+    "intent-signals",
+    "buying-signals",
+    "linkedin",
+    "sales-prospecting",
+    "outbound",
+    "outreach",
+    "email-finder"
   ],
   "author": {
     "name": "Gojiberry AI",

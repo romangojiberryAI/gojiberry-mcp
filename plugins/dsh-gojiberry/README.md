@@ -1,6 +1,6 @@
 # dsh-gojiberry
 
-DeepSeek Harness (`dsh`) plugin for [Gojiberry](https://gojiberry.ai). It connects the agent to the Gojiberry MCP server so it can search contacts, manage lists and campaigns, inspect lead-finding agents, and read the Unibox.
+DeepSeek Harness (`dsh`) plugin for [Gojiberry](https://gojiberry.ai). It connects the agent to the Gojiberry MCP server so it can find B2B leads that show buying signals (job changes, hiring, funding, people engaging with a competitor's LinkedIn posts, website visitors), build lead-finding agents, enrich emails, run LinkedIn and email campaigns, and answer replies from the LinkedIn inbox.
 
 ## Install
 
@@ -15,7 +15,7 @@ export GOJIBERRY_API_KEY=your-api-key
 dsh web
 ```
 
-Restart the profile after installing. Ask the agent *"List my Gojiberry contacts"* to verify the connection.
+Restart the profile after installing. Ask the agent *"Find 20 Heads of Sales in France at companies that are hiring"* to verify the connection.
 
 ## What you get
 
@@ -26,7 +26,7 @@ The bundle mounts two rows:
 | `gojiberry` | `dsh-gojiberry` (this package) | Reads the API key, exposes `ctx.gojiberry` (`url`, `headers`), and registers the `gojiberry` skill. |
 | `gojiberry-mcp` | `@deepseek-ai/dsh-mcp-client` (shipped with dsh) | Connects to `https://mcp.gojiberry.ai/mcp` over streamable HTTP with a `Bearer` header and registers the server's tools. |
 
-The model sees the tools under `mcp__gojiberry__*`. The list comes from the server at connect time. Read-only tools can be used directly. Writes, email enrichment (1 credit), and LinkedIn sends wait for an explicit confirmation.
+The model sees the tools under `mcp__gojiberry__*`. The list comes from the server at connect time. Read-only tools, including the lead search, can be used directly. The skill tells the agent to wait for an explicit confirmation before anything that changes data, spends credits (revealing a lead costs 0.5 credit, a found email 1 credit), or contacts someone.
 
 ## Configuration
 

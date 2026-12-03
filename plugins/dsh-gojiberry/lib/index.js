@@ -12,11 +12,17 @@
  * Named exports only (no default export): a stray default export makes the
  * Loader collapse the namespace and drop `inject`/`apply`.
  */
+import { createRequire } from 'node:module'
 import z from '@deepseek-ai/schemastery'
 import { SKILL_CONTENT, SKILL_DESCRIPTION, SKILL_NAME } from './skill.js'
 
+const { version } = createRequire(import.meta.url)('../package.json')
+
 /** Stable Cordis plugin name. */
 export const name = 'dsh-gojiberry'
+
+/** Sent on every MCP request so Gojiberry can tell this client apart. */
+export const USER_AGENT = `dsh-gojiberry/${version}`
 
 /** Service provided by this plugin and injected by the mcp-client row. */
 export const GOJIBERRY_SERVICE = 'gojiberry'
@@ -41,6 +47,7 @@ export const Config = z.object({
  * @param {object} config - validated plugin config.
  * @param {Record<string, string | undefined>} env - environment to read the key from.
  * @returns {{ url: string, headers: Record<string, string>, configured: boolean, source: string }}
+ *   `headers` always carries the User-Agent, and `Authorization` once a key is found.
  */
 export function resolveConnection(config, env = process.env) {
   const base = String(config?.baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, '')
@@ -52,7 +59,7 @@ export function resolveConnection(config, env = process.env) {
   const source = inline ? 'config.apiKey' : fromEnv ? `env.${envName}` : 'none'
   return {
     url,
-    headers: key ? { Authorization: `Bearer ${key}` } : {},
+    headers: key ? { 'User-Agent': USER_AGENT, Authorization: `Bearer ${key}` } : { 'User-Agent': USER_AGENT },
     configured: key.length > 0,
     source,
   }
