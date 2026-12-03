@@ -11,6 +11,7 @@
   "repository": "https://github.com/romangojiberryAI/gojiberry-mcp",
   "license": "MIT",
   "logo": "assets/logo.png",
+  "skills": "./skills/",
   "keywords": [
     "gojiberry",
     "lead-generation",

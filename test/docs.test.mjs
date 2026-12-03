@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { access, readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 
 import { SKILL_CONTENT, SKILL_DESCRIPTION } from '../plugins/dsh-gojiberry/lib/skill.js'
@@ -43,6 +43,24 @@ test('the skills share one description', async () => {
   assert.ok(description.length <= 1024)
   const metadata = JSON.parse(skill.match(/^metadata: (.+)$/m)[1])
   assert.equal(metadata.openclaw.primaryEnv, 'GOJIBERRY_API_KEY')
+})
+
+test('the root SKILL.md, read by `openclaw skills install git:`, matches skills/gojiberry/SKILL.md', async () => {
+  const expected = DOCS['skills/gojiberry/SKILL.md'].replaceAll('{baseDir}/scripts/', '{baseDir}/skills/gojiberry/scripts/')
+  assert.equal(await read('SKILL.md'), expected)
+})
+
+for (const dir of ['', 'skills/gojiberry/']) {
+  test(`${dir}SKILL.md only points at files that exist`, async () => {
+    const paths = [...(await read(`${dir}SKILL.md`)).matchAll(/\{baseDir\}\/(\S+)/g)].map((match) => match[1])
+    assert.ok(paths.length > 0)
+    for (const path of paths) await access(new URL(`../${dir}${path}`, import.meta.url))
+  })
+}
+
+test('Cursor loads the skill from skills/, not the root copy', async () => {
+  const cursor = JSON.parse(await read('.cursor-plugin/plugin.json'))
+  assert.equal(cursor.skills, './skills/')
 })
 
 test('manifests share one version where they ship together', async () => {

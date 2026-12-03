@@ -21,8 +21,8 @@ This repository connects Gojiberry to AI agents:
 | Cursor | **Gojiberry AI** in the [Cursor Marketplace](https://cursor.com/marketplace), or [manual setup](#cursor-manual-setup) |
 | VS Code (Copilot) | [`.vscode/mcp.json`](#vs-code) |
 | Gemini CLI | `gemini extensions install https://github.com/romangojiberryAI/gojiberry-mcp` |
-| OpenClaw | the `gojiberry` skill on [ClawHub](https://clawhub.ai): `openclaw skills search gojiberry` |
-| Any agent that reads skills (Claude Code, Cursor, Codex, OpenCode, ...) | `npx skills add romangojiberryAI/gojiberry-mcp` |
+| OpenClaw | `openclaw skills install git:romangojiberryAI/gojiberry-mcp` |
+| Any agent that reads skills (Claude Code, Cursor, Codex, OpenCode, ...) | `npx skills add https://github.com/romangojiberryAI/gojiberry-mcp/tree/main/skills/gojiberry` |
 | DeepSeek Harness | `dsh plugin --profile web add dsh-gojiberry` ([details](plugins/dsh-gojiberry)) |
 | Terminal and scripts | `npx gojiberry tools` ([CLI](#cli)) |
 
@@ -149,6 +149,8 @@ Add this to `.vscode/mcp.json`. VS Code asks for the API key once and stores it 
 npm test                                            # CLI, against a local mock server
 cd plugins/dsh-gojiberry && npm install && npm test # DeepSeek Harness plugin
 ```
+
+The root `SKILL.md`, which `openclaw skills install git:` needs, is a copy of `skills/gojiberry/SKILL.md` with the script path adjusted. Edit `skills/gojiberry/SKILL.md`, then copy it over: `npm test` fails until they match.
 
 ## License
 
