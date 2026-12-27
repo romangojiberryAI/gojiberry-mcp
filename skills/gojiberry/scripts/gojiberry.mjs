@@ -760,8 +760,12 @@ export async function toolArguments(parts, flags = {}) {
       throw new CliError(`Cannot read "${part}". Pass one JSON object, or key=value pairs.`, { code: 2 })
     }
     const raw = part.slice(eq + 1)
-    const parsed = parseJson(raw)
-    args[part.slice(0, eq)] = parsed === null ? raw : parsed
+    const key = part.slice(0, eq)
+    try {
+      args[key] = JSON.parse(raw)
+    } catch {
+      args[key] = raw
+    }
   }
   return args
 }

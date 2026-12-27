@@ -114,6 +114,18 @@ test('runs read tools directly and passes key=value arguments', async () => {
   })
 })
 
+test('preserves JSON null in key=value arguments without changing literal strings', async () => {
+  await withServer({}, async (server) => {
+    const env = { GOJIBERRY_API_KEY: 'test-key', GOJIBERRY_MCP_URL: server.url, GOJIBERRY_CONFIG_DIR: await configDir() }
+    const result = await run(['call', 'list_contacts', 'limit=5', 'search=null', 'literal="null"', 'name=Heads of Sales'], env)
+    assert.equal(result.code, 0, result.stderr)
+    assert.deepEqual(server.state.calls, [{
+      name: 'list_contacts',
+      arguments: { limit: 5, search: null, literal: 'null', name: 'Heads of Sales' },
+    }])
+  })
+})
+
 test('refuses a write tool without --yes, and runs it with --yes', async () => {
   await withServer({}, async (server) => {
     const env = { GOJIBERRY_API_KEY: 'test-key', GOJIBERRY_MCP_URL: server.url, GOJIBERRY_CONFIG_DIR: await configDir() }
